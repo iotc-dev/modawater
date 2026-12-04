@@ -1,0 +1,58 @@
+name: Deploy to Vercel
+
+# A PR into main gets a preview deploy, with the link posted on the PR.
+# Merging into main deploys to production.
+# Deploys run as the owner of the VERCEL_TOKEN secret, so teammates
+# without a Vercel seat can ship through PRs.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  VERCEL_ORG_ID: team_uwi2iJkdylHShIw3eYay6oH8
+  VERCEL_PROJECT_ID: prj_TvAH5uvmrIN8wQ49hr2tR1duf6fd
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Deploy preview
+        if: github.event_name == 'pull_request'
+        id: preview
+        run: |
+          url=$(vercel deploy --yes --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Post preview link on the PR
+        if: github.event_name == 'pull_request' && github.event.action == 'opened'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: context.issue.number,
+              body: 'Preview: ${{ steps.preview.outputs.url }}'
+            })
+
+      - name: Deploy production
+        if: github.event_name == 'push'
+        run: vercel deploy --prod --yes --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
