@@ -66,6 +66,57 @@
   }
 
   /* -----------------------------------------------------------
+     2b. Venue cards
+     Each card expands to a few lines of detail and a booking button.
+     The button preselects that venue type in the bottom form and
+     scrolls to it. Delegated from the grid, so it keeps working
+     after initVenueVariant reorders the cards.
+     ----------------------------------------------------------- */
+  function initVenueCards() {
+    var grid = document.getElementById("venueGrid");
+    if (!grid) return;
+
+    grid.addEventListener("click", function (e) {
+      var toggle = e.target.closest(".venue__toggle");
+      if (toggle && grid.contains(toggle)) {
+        var panel = document.getElementById(toggle.getAttribute("aria-controls"));
+        if (!panel) return;
+        var open = toggle.getAttribute("aria-expanded") === "true";
+
+        // One card open at a time: close any other before opening this one.
+        Array.prototype.forEach.call(grid.querySelectorAll(".venue__toggle"), function (other) {
+          if (other === toggle) return;
+          other.setAttribute("aria-expanded", "false");
+          var otherPanel = document.getElementById(other.getAttribute("aria-controls"));
+          if (otherPanel) otherPanel.hidden = true;
+        });
+
+        toggle.setAttribute("aria-expanded", open ? "false" : "true");
+        panel.hidden = open;
+        return;
+      }
+
+      var book = e.target.closest("[data-venue-book]");
+      if (!book || !grid.contains(book)) return;
+
+      var venue = book.getAttribute("data-venue-book");
+      var select = document.getElementById("type-close");
+      var form = document.querySelector('[data-form="close"]');
+      if (!select || !form) return;
+
+      if (select.querySelector('option[value="' + venue + '"]')) {
+        select.value = venue;
+        setError(select, "");   // clear any "please choose" left from an earlier submit
+      }
+
+      var card = form.closest(".formcard") || form;
+      card.scrollIntoView({ block: "start" });   // smooth, unless reduced motion is on
+      // Move focus for keyboard and screen reader users without a second scroll.
+      select.focus({ preventScroll: true });
+    });
+  }
+
+  /* -----------------------------------------------------------
      3. FAQ accordion
      Closed by default. Buttons carry aria-expanded and
      aria-controls, panels carry role and hidden.
@@ -77,6 +128,15 @@
         var panel = document.getElementById(btn.getAttribute("aria-controls"));
         if (!panel) return;
         var open = btn.getAttribute("aria-expanded") === "true";
+
+        // One question open at a time: close the others first.
+        Array.prototype.forEach.call(buttons, function (other) {
+          if (other === btn) return;
+          other.setAttribute("aria-expanded", "false");
+          var otherPanel = document.getElementById(other.getAttribute("aria-controls"));
+          if (otherPanel) otherPanel.hidden = true;
+        });
+
         btn.setAttribute("aria-expanded", open ? "false" : "true");
         panel.hidden = open;
       });
@@ -426,6 +486,7 @@
   /* ----------------------------------------------------------- */
   initSlots();
   initVenueVariant();
+  initVenueCards();
   initAccordion();
   initStickybar();
   initForms();
