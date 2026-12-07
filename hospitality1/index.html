@@ -7,7 +7,7 @@
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PTG8SZWD');</script>
+})(window,document,'script','dataLayer','GTM-5VWX8JNP');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Still &amp; sparkling water systems for hospitality venues | MODA</title>
@@ -51,7 +51,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTG8SZWD"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VWX8JNP"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
@@ -246,35 +246,83 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <ul class="venues" id="venueGrid">
         <li class="venue" data-venue="hotel">
-          <div class="slot" style="--ratio: 4 / 5" data-slot data-caption="venue-hotel.jpg">
-            <img src="assets/img/venue-hotel.jpg" alt="MODA tap installed in a hotel restaurant" width="800" height="1000" loading="lazy">
-          </div>
-          <h3 class="h-card">Hotels</h3>
+          <h3 class="venue__h">
+            <button class="venue__toggle" type="button" id="venue-hotel-btn" aria-expanded="false" aria-controls="venue-hotel-panel">
+              <span class="slot" style="--ratio: 4 / 5" data-slot data-caption="venue-hotel.jpg">
+                <img src="assets/img/venue-hotel.jpg" alt="" width="800" height="1000" loading="lazy">
+              </span>
+              <span class="venue__title"><span class="h-card">Hotels</span><span class="venue__icon" aria-hidden="true"></span></span>
+            </button>
+          </h3>
           <p>Pure still and sparkling across the whole property, from guest rooms to restaurant, gym and events. One consistent water offering, no cartons moving between floors.</p>
+          <div class="venue__panel" id="venue-hotel-panel" role="region" aria-labelledby="venue-hotel-btn" hidden>
+            <ul class="venue__points">
+            <li>Specified for your volume across the property, with capacity checked on a site visit.</li>
+            <li>Installed around your trading hours, so service is not interrupted.</li>
+            <li>Filters, servicing and priority support included from day one.</li>
+            </ul>
+            <button class="btn btn--primary venue__cta" type="button" id="cta-venue-hotel" data-venue-book="hotel">Book a site consultation</button>
+          </div>
         </li>
 
         <li class="venue" data-venue="restaurant">
-          <div class="slot" style="--ratio: 4 / 5" data-slot data-caption="venue-restaurant.jpg">
-            <img src="assets/img/venue-restaurant.jpg" alt="MODA bottles poured at a set restaurant table" width="800" height="1000" loading="lazy">
-          </div>
-          <h3 class="h-card">Restaurants</h3>
+          <h3 class="venue__h">
+            <button class="venue__toggle" type="button" id="venue-restaurant-btn" aria-expanded="false" aria-controls="venue-restaurant-panel">
+              <span class="slot" style="--ratio: 4 / 5" data-slot data-caption="venue-restaurant.jpg">
+                <img src="assets/img/venue-restaurant.jpg" alt="" width="800" height="1000" loading="lazy">
+              </span>
+              <span class="venue__title"><span class="h-card">Restaurants</span><span class="venue__icon" aria-hidden="true"></span></span>
+            </button>
+          </h3>
           <p>Chilled still and sparkling poured to the table in seconds. Better margin on every pour, and no bottle stock taking up storage you do not have.</p>
+          <div class="venue__panel" id="venue-restaurant-panel" role="region" aria-labelledby="venue-restaurant-btn" hidden>
+            <ul class="venue__points">
+            <li>Tap on your counter or bar, with the system under the bench.</li>
+            <li>Installed around your trading hours, so service is not interrupted.</li>
+            <li>Filters, servicing and priority support included from day one.</li>
+            </ul>
+            <button class="btn btn--primary venue__cta" type="button" id="cta-venue-restaurant" data-venue-book="restaurant">Book a site consultation</button>
+          </div>
         </li>
 
         <li class="venue" data-venue="cafe">
-          <div class="slot" style="--ratio: 4 / 5" data-slot data-caption="venue-cafe.jpg">
-            <img src="assets/img/venue-cafe.jpg" alt="MODA tap on a busy cafe counter" width="800" height="1000" loading="lazy">
-          </div>
-          <h3 class="h-card">Cafes</h3>
+          <h3 class="venue__h">
+            <button class="venue__toggle" type="button" id="venue-cafe-btn" aria-expanded="false" aria-controls="venue-cafe-panel">
+              <span class="slot" style="--ratio: 4 / 5" data-slot data-caption="venue-cafe.jpg">
+                <img src="assets/img/venue-cafe.jpg" alt="" width="800" height="1000" loading="lazy">
+              </span>
+              <span class="venue__title"><span class="h-card">Cafes</span><span class="venue__icon" aria-hidden="true"></span></span>
+            </button>
+          </h3>
           <p>A tap that fits a tight bench and a fast counter. Consistent, great-tasting water without staff lifting, chilling or rotating a single bottle.</p>
+          <div class="venue__panel" id="venue-cafe-panel" role="region" aria-labelledby="venue-cafe-btn" hidden>
+            <ul class="venue__points">
+            <li>Specified around your bench space and your peak.</li>
+            <li>Installed around your trading hours, so service is not interrupted.</li>
+            <li>Filters, servicing and priority support included from day one.</li>
+            </ul>
+            <button class="btn btn--primary venue__cta" type="button" id="cta-venue-cafe" data-venue-book="cafe">Book a site consultation</button>
+          </div>
         </li>
 
         <li class="venue" data-venue="bar">
-          <div class="slot" style="--ratio: 4 / 5" data-slot data-caption="venue-bar.jpg">
-            <img src="assets/img/venue-bar.jpg" alt="MODA still and sparkling font mounted behind a bar" width="800" height="1000" loading="lazy">
-          </div>
-          <h3 class="h-card">Bars</h3>
+          <h3 class="venue__h">
+            <button class="venue__toggle" type="button" id="venue-bar-btn" aria-expanded="false" aria-controls="venue-bar-panel">
+              <span class="slot" style="--ratio: 4 / 5" data-slot data-caption="venue-bar.jpg">
+                <img src="assets/img/venue-bar.jpg" alt="" width="800" height="1000" loading="lazy">
+              </span>
+              <span class="venue__title"><span class="h-card">Bars</span><span class="venue__icon" aria-hidden="true"></span></span>
+            </button>
+          </h3>
           <p>No stock to order, rotate or carry to the bar. Pour a bottle in under ten seconds, right through your busiest service.</p>
+          <div class="venue__panel" id="venue-bar-panel" role="region" aria-labelledby="venue-bar-btn" hidden>
+            <ul class="venue__points">
+            <li>Tap mounts on your bar, with the system under the bench.</li>
+            <li>Installed around your trading hours, so service is not interrupted.</li>
+            <li>Filters, servicing and priority support included from day one.</li>
+            </ul>
+            <button class="btn btn--primary venue__cta" type="button" id="cta-venue-bar" data-venue-book="bar">Book a site consultation</button>
+          </div>
         </li>
       </ul>
     </div>
@@ -686,13 +734,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="col__row"><span class="lbl">Address</span>15 Tenterden Rd, Botany NSW 2019</p>
       </div>
 
-      <div class="col">
-        <h2 class="label">Follow</h2>
-        <p class="col__row"><a href="https://instagram.com/moda.water" rel="noopener">Instagram</a></p>
-        <p class="col__row"><a href="https://facebook.com/moda.water" rel="noopener">Facebook</a></p>
-        <p class="col__row"><a href="https://linkedin.com/company/modawater" rel="noopener">LinkedIn</a></p>
-        <p class="col__row"><a href="https://share.google/PyXbDDXTpH6Lkrqee" rel="noopener">Google Business Profile</a></p>
-      </div>
 
     </div>
 
